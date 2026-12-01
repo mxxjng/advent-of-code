@@ -9,9 +9,7 @@ function getOccurences(numbers: number[]) {
     const occurences = new Map<number, number>();
 
     for (const number of numbers) {
-        occurences.has(number)
-            ? occurences.set(number, (occurences.get(number) || 0) + 1)
-            : occurences.set(number, 1);
+        occurences.set(number, (occurences.get(number) || 0) + 1);
     }
 
     return [...occurences.entries()];
@@ -19,7 +17,7 @@ function getOccurences(numbers: number[]) {
 
 // multiplies the first 3 entries of the list
 function multiplyFirstThreeEntries(entries: [number, number][]) {
-    return entries.slice(0, 3).reduce((acc, val) => acc * val[0], 1);
+    return entries.slice(0, 3).reduce((acc, [val]) => acc * val, 1);
 }
 
 // multiply the 3 most occuring ids
